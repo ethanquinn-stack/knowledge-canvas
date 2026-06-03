@@ -1,0 +1,46 @@
+.cm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+
+.cm-menu {
+  position: fixed;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 4px;
+  min-width: 150px;
+}
+
+.cm-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  transition: background 0.1s;
+}
+
+.cm-item:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.cm-item-danger {
+  color: var(--danger);
+}
+
+.cm-item-danger:hover {
+  background: #fef2f2;
+  color: var(--danger-hover);
+}
+
+.cm-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 8px;
+}

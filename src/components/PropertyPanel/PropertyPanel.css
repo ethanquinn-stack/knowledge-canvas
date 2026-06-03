@@ -1,0 +1,136 @@
+.panel {
+  width: 280px;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.panel-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.panel-close {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.panel-close:hover {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.panel-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.panel-field span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.panel-field input,
+.panel-field textarea {
+  width: 100%;
+  resize: vertical;
+  font-size: 13px;
+}
+
+.panel-field textarea {
+  padding: 8px 10px;
+  line-height: 1.5;
+}
+
+.panel-field-readonly {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.panel-field-readonly span:first-child {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.panel-value {
+  font-size: 13px;
+  color: var(--text-primary);
+  padding: 5px 8px;
+  background: var(--bg-canvas);
+  border-radius: var(--radius-sm);
+}
+
+.panel-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.panel-actions {
+  padding-top: 8px;
+}
+
+.panel-btn {
+  width: 100%;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  text-align: center;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.panel-btn:hover {
+  background: var(--bg-canvas);
+}
+
+.panel-btn-danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.panel-btn-danger:hover {
+  background: #fef2f2;
+}

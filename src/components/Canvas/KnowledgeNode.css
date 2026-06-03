@@ -1,0 +1,53 @@
+.knowledge-node {
+  background: var(--bg-panel);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0;
+  min-width: 100px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  cursor: grab;
+}
+
+.knowledge-node:active {
+  cursor: grabbing;
+}
+
+.knowledge-node.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), var(--shadow-md);
+}
+
+.knowledge-node .node-body {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+}
+
+.knowledge-node .node-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+/* Handle styling - subtle by default, visible on hover */
+.knowledge-node .react-flow__handle {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border: 2px solid var(--bg-panel);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.knowledge-node:hover .react-flow__handle,
+.knowledge-node.selected .react-flow__handle {
+  opacity: 1;
+}

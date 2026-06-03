@@ -1,0 +1,23 @@
+.canvas-wrapper {
+  flex: 1;
+  position: relative;
+  background: var(--bg-canvas);
+}
+
+.knowledge-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+@keyframes flash {
+  0%, 100% { filter: drop-shadow(0 0 0px var(--accent)); }
+  50% { filter: drop-shadow(0 0 12px var(--accent)); }
+}
+
+.flash-node {
+  animation: flash 0.8s ease-in-out 4;
+}
