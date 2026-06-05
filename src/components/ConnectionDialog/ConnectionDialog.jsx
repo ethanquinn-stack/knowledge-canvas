@@ -25,7 +25,13 @@ export default function ConnectionDialog() {
   if (!dialog) return null;
 
   const handleSave = () => {
-    addEdge(dialog.sourceId, dialog.targetId, reason.trim());
+    addEdge(
+      dialog.sourceId,
+      dialog.targetId,
+      reason.trim(),
+      dialog.sourceHandle,
+      dialog.targetHandle
+    );
   };
 
   const handleCancel = () => {

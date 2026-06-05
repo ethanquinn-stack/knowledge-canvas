@@ -161,13 +161,15 @@ const useStore = create((set, get) => ({
 
   // --- Edge Actions ---
 
-  addEdge: (source, target, reason) => {
+  addEdge: (source, target, reason, sourceHandle, targetHandle) => {
     get().pushHistory();
     const now = new Date().toISOString();
     const edge = {
       id: generateId(),
       source,
       target,
+      sourceHandle: sourceHandle || null,
+      targetHandle: targetHandle || null,
       type: 'knowledgeEdge',
       data: { reason: reason || '', expanded: false },
       createdAt: now,
@@ -223,8 +225,8 @@ const useStore = create((set, get) => ({
   closeContextMenu: () =>
     set({ contextMenu: null }),
 
-  openConnectionDialog: (sourceId, targetId) =>
-    set({ connectionDialog: { sourceId, targetId } }),
+  openConnectionDialog: (sourceId, targetId, sourceHandle, targetHandle) =>
+    set({ connectionDialog: { sourceId, targetId, sourceHandle, targetHandle } }),
   closeConnectionDialog: () =>
     set({ connectionDialog: null }),
 

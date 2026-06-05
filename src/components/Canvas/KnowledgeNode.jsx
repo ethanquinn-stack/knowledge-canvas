@@ -62,8 +62,12 @@ export default function KnowledgeNode({ id, data, selected }) {
       onContextMenu={handleContextMenu}
       data-nodeid={id}
     >
-      <Handle type="source" position={Position.Bottom} id="source" style={sourceHandleStyle} />
-      <Handle type="target" position={Position.Top} id="target" style={targetHandleStyle} />
+      {/* Outgoing (source) handles — bottom & right */}
+      <Handle type="source" position={Position.Bottom} id="bottom-s" style={sourceHandleStyle} />
+      <Handle type="source" position={Position.Right}  id="right-s"  style={sourceHandleStyle} />
+      {/* Incoming (target) handles — top & left */}
+      <Handle type="target" position={Position.Top}   id="top-t"   style={targetHandleStyle} />
+      <Handle type="target" position={Position.Left}  id="left-t"  style={targetHandleStyle} />
 
       <div className="node-body">
         {editing ? (

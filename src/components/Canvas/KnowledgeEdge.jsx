@@ -31,6 +31,12 @@ export default function KnowledgeEdge({
 }) {
   const selectEdge = useStore((s) => s.selectEdge);
   const allEdges = useStore((s) => s.edges);
+  const nodes = useStore((s) => s.nodes);
+
+  const sourceNode = nodes.find((n) => n.id === source);
+  const targetNode = nodes.find((n) => n.id === target);
+  const sourceTitle = sourceNode?.data?.title || source;
+  const targetTitle = targetNode?.data?.title || target;
 
   const { curvatureOffset, labelOffset } = useMemo(() => {
     const siblings = allEdges.filter(
@@ -93,6 +99,9 @@ export default function KnowledgeEdge({
           }}
           onClick={handleClick}
         >
+          <div className="edge-direction">
+            [{sourceTitle} → {targetTitle}]
+          </div>
           <div className="edge-label-reason">
             {displayText.split('\n').map((line, i) => (
               <span key={i} className="reason-line">

@@ -25,11 +25,11 @@ const defaultEdgeOptions = {
     type: MarkerType.ArrowClosed,
     width: 16,
     height: 16,
-    color: '#94a3b8',
+    color: '#475569',
   },
   style: {
     strokeWidth: 2,
-    stroke: '#94a3b8',
+    stroke: '#475569',
   },
 };
 
@@ -115,15 +115,25 @@ export default function KnowledgeCanvas({ fileInputRef, onFileChange }) {
     [onNodesChange, storeNodes, updateNode, pushHistory]
   );
 
-  // Double-click on blank area only → create node
-  const handlePaneDoubleClick = useCallback(
-    (event, node) => {
-      if (node) return; // double-click on a node, not blank area
-      const position = screenToFlowPosition({ x: event.clientX, y: event.clientY });
-      pasteOffset += 30;
-      addNode('新节点', position.x + pasteOffset, position.y + pasteOffset);
+  // Detect double-click on pane to create node
+  const lastPaneClickRef = useRef(0);
+
+  const handlePaneClick = useCallback(
+    (event) => {
+      const now = Date.now();
+      if (now - lastPaneClickRef.current < 350) {
+        // Double-click on blank area → create node
+        const position = screenToFlowPosition({ x: event.clientX, y: event.clientY });
+        pasteOffset += 30;
+        addNode('新节点', position.x + pasteOffset, position.y + pasteOffset);
+        lastPaneClickRef.current = 0;
+        return;
+      }
+      lastPaneClickRef.current = now;
+      pasteOffset = 0;
+      clearSelection();
     },
-    [addNode, screenToFlowPosition]
+    [addNode, screenToFlowPosition, clearSelection]
   );
 
   const handleNodeClick = useCallback(
@@ -150,16 +160,16 @@ export default function KnowledgeCanvas({ fileInputRef, onFileChange }) {
     [selectEdge]
   );
 
-  const handlePaneClick = useCallback(() => {
-    clearSelection();
-    pasteOffset = 0;
-  }, [clearSelection]);
-
   const handleConnect = useCallback(
     (connection) => {
       if (!connection.source || !connection.target) return;
       if (connection.source === connection.target) return;
-      openConnectionDialog(connection.source, connection.target);
+      openConnectionDialog(
+        connection.source,
+        connection.target,
+        connection.sourceHandle,
+        connection.targetHandle
+      );
     },
     [openConnectionDialog]
   );
@@ -300,12 +310,11 @@ export default function KnowledgeCanvas({ fileInputRef, onFileChange }) {
         onEdgeDoubleClick={handleEdgeDoubleClick}
         onEdgeClick={handleEdgeClick}
         onPaneClick={handlePaneClick}
-        onDoubleClick={handlePaneDoubleClick}
         onNodesDelete={handleNodesDelete}
         onEdgesDelete={handleEdgesDelete}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
-        connectionMode={ConnectionMode.Loose}
+        connectionMode={ConnectionMode.Strict}
         connectionLineStyle={{ stroke: '#3b82f6', strokeWidth: 2 }}
         defaultEdgeOptions={defaultEdgeOptions}
         fitView
@@ -314,6 +323,7 @@ export default function KnowledgeCanvas({ fileInputRef, onFileChange }) {
         panOnDrag={[1, 2]}
         panOnScroll
         zoomOnScroll
+        zoomOnDoubleClick={false}
         selectionOnDrag={false}
         selectNodesOnDrag={false}
         nodesDraggable

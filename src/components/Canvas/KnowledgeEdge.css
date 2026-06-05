@@ -19,6 +19,16 @@
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2), var(--shadow-md);
 }
 
+.edge-direction {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 .edge-label-reason {
   display: flex;
   flex-direction: column;

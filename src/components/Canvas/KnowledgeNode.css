@@ -39,15 +39,15 @@
 
 /* Handle styling - subtle by default, visible on hover */
 .knowledge-node .react-flow__handle {
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
+  width: 9px;
+  height: 9px;
   border: 2px solid var(--bg-panel);
-  opacity: 0;
-  transition: opacity 0.15s;
+  opacity: 0.3;
+  transition: opacity 0.15s, transform 0.15s;
 }
 
 .knowledge-node:hover .react-flow__handle,
 .knowledge-node.selected .react-flow__handle {
   opacity: 1;
+  transform: scale(1.3);
 }
