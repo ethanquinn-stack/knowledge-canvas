@@ -2,15 +2,15 @@ import { useCallback, useRef, useState } from 'react';
 import useStore from '../../store/useStore';
 import './Toolbar.css';
 
-export default function Toolbar({ onImport, onExport }) {
+export default function Toolbar({ onImport, onExport, wsName }) {
   const addNode = useStore((s) => s.addNode);
   const searchQuery = useStore((s) => s.searchQuery);
   const setSearchQuery = useStore((s) => s.setSearchQuery);
+  const closeWorkspace = useStore((s) => s.closeWorkspace);
   const [searchValue, setSearchValue] = useState('');
   const searchTimer = useRef(null);
 
   const handleNewNode = useCallback(() => {
-    // Create node at a random-ish offset near center
     const x = 300 + Math.random() * 200;
     const y = 200 + Math.random() * 200;
     addNode('新节点', x, y);
@@ -46,7 +46,10 @@ export default function Toolbar({ onImport, onExport }) {
   return (
     <div className="toolbar">
       <div className="toolbar-left">
-        <span className="toolbar-logo">Knowledge Canvas</span>
+        <button className="tb-btn tb-btn-back" onClick={closeWorkspace}>
+          ← 返回
+        </button>
+        <span className="toolbar-ws-name">{wsName || 'Knowledge Canvas'}</span>
       </div>
       <div className="toolbar-center">
         <button className="tb-btn tb-btn-primary" onClick={handleNewNode}>

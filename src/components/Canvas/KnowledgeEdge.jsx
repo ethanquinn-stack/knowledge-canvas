@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import {
   BaseEdge,
   EdgeLabelRenderer,
-  getBezierPath,
+  getSmoothStepPath,
 } from '@xyflow/react';
 import useStore from '../../store/useStore';
 import './KnowledgeEdge.css';
@@ -54,14 +54,15 @@ export default function KnowledgeEdge({
     return { curvatureOffset: curveOff, labelOffset: curveOff * 30 };
   }, [allEdges, id, source, target]);
 
-  const [path, labelX, labelY] = getBezierPath({
+  const [path, labelX, labelY] = getSmoothStepPath({
     sourceX,
     sourceY,
     sourcePosition,
     targetX,
     targetY,
     targetPosition,
-    curvature: 0.25 + curvatureOffset,
+    borderRadius: 10,
+    offset: curvatureOffset * 80,
   });
 
   const handleClick = useCallback(

@@ -1,0 +1,95 @@
+.sub-page {
+  width: 100vw;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--bg-primary);
+}
+
+.sub-page-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+.sub-page-header {
+  margin-bottom: 28px;
+}
+
+.sub-back-btn {
+  font-size: 13px;
+  color: var(--accent);
+  padding: 4px 0;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.sub-back-btn:hover {
+  text-decoration: underline;
+}
+
+.sub-page-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.sub-page-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.sub-page-empty {
+  text-align: center;
+  padding: 80px 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.ws-card-archived {
+  cursor: default;
+}
+
+.ws-card-archived:hover {
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.archived-reason {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  font-style: italic;
+}
+
+.ws-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.ws-card-actions button {
+  padding: 5px 16px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.ws-card-actions button:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.ws-action-danger {
+  color: var(--danger) !important;
+}
+
+.ws-action-danger:hover {
+  background: #fef2f2 !important;
+  color: var(--danger-hover) !important;
+  border-color: var(--danger) !important;
+}
